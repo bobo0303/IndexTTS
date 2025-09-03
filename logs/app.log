@@ -1,0 +1,203 @@
+2025-09-02 08:31:21,259 -  | ##################################################### | 
+2025-09-02 08:31:21,259 -  | Start to loading default model. | 
+2025-09-02 08:31:21,259 -  | load_model() models_name: indextts error: IndexTTS | 
+2025-09-02 08:31:21,259 -  | Default model indextts has been loaded successfully. | 
+2025-09-02 08:31:21,259 -  | Start to preheat model. | 
+2025-09-02 08:31:21,260 -  | model has not loaded or prompt audio 'audio/test.wav' not found | 
+2025-09-02 08:31:21,260 -  | Preheat model has been completed in 0.00 seconds. | 
+2025-09-02 08:31:21,260 -  | ##################################################### | 
+2025-09-02 08:31:22,222 -  | Scheduled task has been stopped. | 
+2025-09-02 08:40:07,956 -  | ##################################################### | 
+2025-09-02 08:40:07,956 -  | Start to loading default model. | 
+2025-09-02 08:40:07,956 -  | load_model() models_name: indextts error: IndexTTS | 
+2025-09-02 08:40:07,957 -  | Default model indextts has been loaded successfully. | 
+2025-09-02 08:40:07,957 -  | Start to preheat model. | 
+2025-09-02 08:40:07,957 -  | model has not loaded or prompt audio 'audio/test.wav' not found | 
+2025-09-02 08:40:07,957 -  | Preheat model has been completed in 0.00 seconds. | 
+2025-09-02 08:40:07,957 -  | ##################################################### | 
+2025-09-02 08:41:25,009 -  | Scheduled task has been stopped. | 
+2025-09-02 08:41:29,410 -  | ##################################################### | 
+2025-09-02 08:41:29,410 -  | Start to loading default model. | 
+2025-09-02 08:41:29,410 -  | load_model() models_name: indextts error: IndexTTS | 
+2025-09-02 08:41:29,411 -  | Default model indextts has been loaded successfully. | 
+2025-09-02 08:41:29,411 -  | Start to preheat model. | 
+2025-09-02 08:41:29,411 -  | model has not loaded or prompt audio 'audio/test.wav' not found | 
+2025-09-02 08:41:29,411 -  | Preheat model has been completed in 0.00 seconds. | 
+2025-09-02 08:41:29,411 -  | ##################################################### | 
+2025-09-02 08:41:59,417 -  | Scheduled task has been stopped. | 
+2025-09-02 08:42:06,721 -  | ##################################################### | 
+2025-09-02 08:42:06,721 -  | Start to loading default model. | 
+2025-09-02 08:42:06,721 -  | load_model() models_name: indextts error: IndexTTS | 
+2025-09-02 08:42:06,721 -  | Default model indextts has been loaded successfully. | 
+2025-09-02 08:42:06,721 -  | Start to preheat model. | 
+2025-09-02 08:42:06,721 -  | model has not loaded or prompt audio 'audio/test.wav' not found | 
+2025-09-02 08:42:06,721 -  | Preheat model has been completed in 0.00 seconds. | 
+2025-09-02 08:42:06,721 -  | ##################################################### | 
+2025-09-02 08:42:30,721 -  | Scheduled task has been stopped. | 
+2025-09-02 08:42:35,205 -  | ##################################################### | 
+2025-09-02 08:42:35,206 -  | Start to loading default model. | 
+2025-09-02 08:42:35,206 -  | load_model() models_name: indextts error: IndexTTS | 
+2025-09-02 08:42:35,206 -  | Default model indextts has been loaded successfully. | 
+2025-09-02 08:42:35,206 -  | Start to preheat model. | 
+2025-09-02 08:42:35,206 -  | model has not loaded or prompt audio 'audio/test.wav' not found | 
+2025-09-02 08:42:35,206 -  | Preheat model has been completed in 0.00 seconds. | 
+2025-09-02 08:42:35,206 -  | ##################################################### | 
+2025-09-02 08:42:42,189 -  | Scheduled task has been stopped. | 
+2025-09-02 08:43:16,172 -  | ##################################################### | 
+2025-09-02 08:43:16,172 -  | Start to loading default model. | 
+2025-09-02 08:43:16,172 -  | load_model() models_name: indextts error: IndexTTS | 
+2025-09-02 08:43:16,173 -  | Default model indextts has been loaded successfully. | 
+2025-09-02 08:43:16,173 -  | Start to preheat model. | 
+2025-09-02 08:43:16,173 -  | model has not loaded or prompt audio 'audio/test.wav' not found | 
+2025-09-02 08:43:16,173 -  | Preheat model has been completed in 0.00 seconds. | 
+2025-09-02 08:43:16,173 -  | ##################################################### | 
+2025-09-02 08:44:18,211 -  | Scheduled task has been stopped. | 
+2025-09-02 08:44:22,609 -  | ##################################################### | 
+2025-09-02 08:44:22,609 -  | Start to loading default model. | 
+2025-09-02 08:44:48,956 -  | Model 'indextts' loaded in 26.35 seconds. | 
+2025-09-02 08:44:48,957 -  | Default model indextts has been loaded successfully. | 
+2025-09-02 08:44:48,957 -  | Start to preheat model. | 
+2025-09-02 08:44:48,957 -  | model has not loaded or prompt audio 'audio/test.wav' not found | 
+2025-09-02 08:44:48,957 -  | Preheat model has been completed in 0.00 seconds. | 
+2025-09-02 08:44:48,957 -  | ##################################################### | 
+2025-09-02 08:46:54,913 -  | Scheduled task has been stopped. | 
+2025-09-02 08:47:01,485 -  | ##################################################### | 
+2025-09-02 08:47:01,485 -  | Start to loading default model. | 
+2025-09-02 08:47:10,464 -  | Model 'indextts' loaded in 8.98 seconds. | 
+2025-09-02 08:47:10,464 -  | Default model indextts has been loaded successfully. | 
+2025-09-02 08:47:10,464 -  | Start to preheat model. | 
+2025-09-02 08:47:10,464 -  | model has not loaded or prompt audio 'audio/test.wav' not found | 
+2025-09-02 08:47:10,464 -  | Preheat model has been completed in 0.00 seconds. | 
+2025-09-02 08:47:10,464 -  | ##################################################### | 
+2025-09-02 08:47:50,591 -  | Scheduled task has been stopped. | 
+2025-09-02 08:47:55,320 -  | ##################################################### | 
+2025-09-02 08:47:55,320 -  | Start to loading default model. | 
+2025-09-02 08:48:04,267 -  | Model 'indextts' loaded in 8.95 seconds. | 
+2025-09-02 08:48:04,267 -  | Default model indextts has been loaded successfully. | 
+2025-09-02 08:48:04,267 -  | Start to preheat model. | 
+2025-09-02 08:48:04,267 -  | model has not loaded or prompt audio 'audio/test.wav' not found | 
+2025-09-02 08:48:04,267 -  | Preheat model has been completed in 0.00 seconds. | 
+2025-09-02 08:48:04,268 -  | ##################################################### | 
+2025-09-02 08:48:23,117 -  | Scheduled task has been stopped. | 
+2025-09-02 08:53:12,319 -  | ##################################################### | 
+2025-09-02 08:53:12,319 -  | Start to loading default model. | 
+2025-09-02 08:53:21,431 -  | Model 'indextts' loaded in 9.11 seconds. | 
+2025-09-02 08:53:21,431 -  | Default model indextts has been loaded successfully. | 
+2025-09-02 08:53:21,431 -  | Start to preheat model. | 
+2025-09-02 08:53:21,431 -  | model has not loaded or prompt audio 'audio/test.wav' not found | 
+2025-09-02 08:53:21,431 -  | Preheat model has been completed in 0.00 seconds. | 
+2025-09-02 08:53:21,431 -  | ##################################################### | 
+2025-09-02 08:53:44,540 -  | Scheduled task has been stopped. | 
+2025-09-03 01:52:04,081 -  | ##################################################### | 
+2025-09-03 01:52:04,084 -  | Start to loading default model. | 
+2025-09-03 01:52:30,565 -  | Model 'indextts' loaded in 26.48 seconds. | 
+2025-09-03 01:52:30,565 -  | Default model indextts has been loaded successfully. | 
+2025-09-03 01:52:30,565 -  | Start to preheat model. | 
+2025-09-03 01:52:31,194 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-03 01:52:31,194 -  | Preheat model has been completed in 0.63 seconds. | 
+2025-09-03 01:52:31,194 -  | ##################################################### | 
+2025-09-03 02:00:14,814 -  | Scheduled task has been stopped. | 
+2025-09-03 02:08:38,998 -  | ##################################################### | 
+2025-09-03 02:08:38,998 -  | Start to loading default model. | 
+2025-09-03 02:08:46,754 -  | Model 'indextts' loaded in 7.76 seconds. | 
+2025-09-03 02:08:46,754 -  | Default model indextts has been loaded successfully. | 
+2025-09-03 02:08:46,754 -  | Start to preheat model. | 
+2025-09-03 02:08:46,774 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-03 02:08:46,774 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-03 02:08:46,774 -  | ##################################################### | 
+2025-09-03 02:10:32,700 -  | Scheduled task has been stopped. | 
+2025-09-03 02:11:39,358 -  | ##################################################### | 
+2025-09-03 02:11:39,358 -  | Start to loading default model. | 
+2025-09-03 02:11:47,091 -  | Model 'indextts' loaded in 7.73 seconds. | 
+2025-09-03 02:11:47,092 -  | Default model indextts has been loaded successfully. | 
+2025-09-03 02:11:47,092 -  | Start to preheat model. | 
+2025-09-03 02:11:47,112 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-03 02:11:47,112 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-03 02:11:47,112 -  | ##################################################### | 
+2025-09-03 03:27:50,730 -  | ################# inference model ############################# | 
+2025-09-03 03:27:50,730 -  | current TTS model is indextts 
+2025-09-03 03:27:50,730 -  | ############################################################### | 
+2025-09-03 03:27:58,391 -  | ################# TTS model ############################# | 
+2025-09-03 03:27:58,391 -  | You can choose ['indextts', 'indextts-1.5'] | 
+2025-09-03 03:27:58,391 -  | ############################################################### | 
+2025-09-03 03:29:08,117 -  | Inference has exceeded the upper limit time and has been stopped. | 
+2025-09-03 03:30:49,685 -  | Scheduled task has been stopped. | 
+2025-09-03 03:30:54,123 -  | ##################################################### | 
+2025-09-03 03:30:54,123 -  | Start to loading default model. | 
+2025-09-03 03:31:01,942 -  | Model 'indextts' loaded in 7.82 seconds. | 
+2025-09-03 03:31:01,942 -  | Default model indextts has been loaded successfully. | 
+2025-09-03 03:31:01,942 -  | Start to preheat model. | 
+2025-09-03 03:31:01,962 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-03 03:31:01,962 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-03 03:31:01,962 -  | ##################################################### | 
+2025-09-03 03:31:54,185 -  | Scheduled task has been stopped. | 
+2025-09-03 03:31:58,736 -  | ##################################################### | 
+2025-09-03 03:31:58,737 -  | Start to loading default model. | 
+2025-09-03 03:32:06,518 -  | Model 'indextts' loaded in 7.78 seconds. | 
+2025-09-03 03:32:06,519 -  | Default model indextts has been loaded successfully. | 
+2025-09-03 03:32:06,519 -  | Start to preheat model. | 
+2025-09-03 03:32:06,538 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-03 03:32:06,539 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-03 03:32:06,539 -  | ##################################################### | 
+2025-09-03 03:32:13,456 -  | Inference has exceeded the upper limit time and has been stopped. | 
+2025-09-03 03:37:05,032 -  | Scheduled task has been stopped. | 
+2025-09-03 03:38:52,785 -  | ##################################################### | 
+2025-09-03 03:38:52,786 -  | Start to loading default model. | 
+2025-09-03 03:39:00,515 -  | Model 'indextts' loaded in 7.73 seconds. | 
+2025-09-03 03:39:00,515 -  | Default model indextts has been loaded successfully. | 
+2025-09-03 03:39:00,515 -  | Start to preheat model. | 
+2025-09-03 03:39:00,535 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-03 03:39:00,535 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-03 03:39:00,536 -  | ##################################################### | 
+2025-09-03 03:39:09,820 -  | Inference has exceeded the upper limit time and has been stopped. | 
+2025-09-03 03:40:01,419 -  | Scheduled task has been stopped. | 
+2025-09-03 03:40:06,040 -  | ##################################################### | 
+2025-09-03 03:40:06,040 -  | Start to loading default model. | 
+2025-09-03 03:40:13,790 -  | Model 'indextts' loaded in 7.75 seconds. | 
+2025-09-03 03:40:13,790 -  | Default model indextts has been loaded successfully. | 
+2025-09-03 03:40:13,790 -  | Start to preheat model. | 
+2025-09-03 03:40:13,810 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-03 03:40:13,810 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-03 03:40:13,810 -  | ##################################################### | 
+2025-09-03 03:40:25,429 -  | Inference has exceeded the upper limit time and has been stopped. | 
+2025-09-03 03:41:11,480 -  | Inference has exceeded the upper limit time and has been stopped. | 
+2025-09-03 03:42:15,078 -  | Inference has exceeded the upper limit time and has been stopped. | 
+2025-09-03 03:43:09,798 -  | Scheduled task has been stopped. | 
+2025-09-03 03:43:17,797 -  | ##################################################### | 
+2025-09-03 03:43:17,797 -  | Start to loading default model. | 
+2025-09-03 03:43:25,633 -  | Model 'indextts' loaded in 7.84 seconds. | 
+2025-09-03 03:43:25,633 -  | Default model indextts has been loaded successfully. | 
+2025-09-03 03:43:25,633 -  | Start to preheat model. | 
+2025-09-03 03:43:25,653 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-03 03:43:25,653 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-03 03:43:25,653 -  | ##################################################### | 
+2025-09-03 03:44:11,242 -  | Audio path: audio/20250903_034406_821_output.wav | RTF: 0.8288960534276298 | Generate time: 4.416736841201782 | 
+2025-09-03 03:45:01,649 -  | Audio path: audio/20250903_034458_353_output.wav | RTF: 0.5949873320004171 | Generate time: 3.293618679046631 | 
+2025-09-03 03:49:37,800 -  | Audio path: audio/20250903_034933_243_output.wav | RTF: 0.5654016763213697 | Generate time: 4.555246591567993 | 
+2025-09-03 03:54:12,859 -  | Audio path: audio/20250903_035408_784_output.wav | RTF: 0.5853360462963948 | Generate time: 4.071604251861572 | 
+2025-09-03 03:55:17,627 -  | Audio path: audio/20250903_035510_832_output.wav | RTF: 0.5375802517215211 | Generate time: 6.791367530822754 | 
+2025-09-03 04:02:25,207 -  | Audio path: audio/20250903_040221_962_output.wav | RTF: 0.6273871024665526 | Generate time: 3.2420973777770996 | 
+2025-09-03 05:14:49,714 -  | Audio path: audio/20250903_051445_479_output.wav | RTF: 0.547630846123903 | Generate time: 4.233391046524048 | 
+2025-09-03 05:21:43,865 -  | Audio path: audio/20250903_052140_441_output.wav | RTF: 0.5489164762949112 | Generate time: 3.422971487045288 | 
+2025-09-03 05:22:16,431 -  | Audio path: audio/20250903_052211_595_output.wav | RTF: 0.5289535604920679 | Generate time: 4.8345232009887695 | 
+2025-09-03 05:23:39,891 -  | Audio path: audio/20250903_052333_332_output.wav | RTF: 0.5204607906515124 | Generate time: 6.557365655899048 | 
+2025-09-03 05:25:23,817 -  | Scheduled task has been stopped. | 
+2025-09-03 05:25:29,847 -  | ##################################################### | 
+2025-09-03 05:25:29,847 -  | Start to loading default model. | 
+2025-09-03 05:25:37,876 -  | Model 'indextts' loaded in 8.03 seconds. | 
+2025-09-03 05:25:37,876 -  | Default model indextts has been loaded successfully. | 
+2025-09-03 05:25:37,876 -  | Start to preheat model. | 
+2025-09-03 05:25:37,896 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-03 05:25:37,896 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-03 05:25:37,896 -  | ##################################################### | 
+2025-09-03 05:25:52,067 -  | Audio path: audio/20250903_052544_207_output.wav | RTF: 0.6112185935942088 | Generate time: 7.856827974319458 | Total time: 7.85931396484375 | 
+2025-09-03 05:27:07,424 -  | Audio path: audio/20250903_052659_880_output.wav | RTF: 0.5450609547886992 | Generate time: 7.542229652404785 | Total time: 7.543836832046509 | 
+2025-09-03 05:36:28,611 -  | Scheduled task has been stopped. | 
+2025-09-03 05:51:19,642 -  | ##################################################### | 
+2025-09-03 05:51:19,642 -  | Start to loading default model. | 
+2025-09-03 05:51:27,570 -  | Model 'indextts' loaded in 7.93 seconds. | 
+2025-09-03 05:51:27,571 -  | Default model indextts has been loaded successfully. | 
+2025-09-03 05:51:27,571 -  | Start to preheat model. | 
+2025-09-03 05:51:27,591 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-03 05:51:27,591 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-03 05:51:27,591 -  | ##################################################### | 
