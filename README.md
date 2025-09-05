@@ -139,18 +139,21 @@ Parameters:
 ## 🎯 Available Models
 
 ### TTS Models
-- `indextts` - Default high-quality TTS model
-- `indextts-1.5` - Enhanced version with improved quality
+- `indextts` - Default high-quality TTS model (https://huggingface.co/IndexTeam/Index-TTS/tree/main)
+- `indextts-1.5` - Enhanced version with improved quality (https://huggingface.co/IndexTeam/IndexTTS-1.5/tree/main)
+
 
 ### Denoising Models (Vocal Separation)
-- `hp2` - High-performance model for all vocals
+- `hp2` - High-performance model for all vocals 
 - `hp3` - Balanced performance model
 - `hp5` - Optimized for main vocal extraction (default)
+(https://huggingface.co/kevinwang676/GPT-SoVITS-v4/tree/main/tools/uvr5/uvr5_weights)
 
 ### Dereverberation Models
 - `vr_deechoaggressive` - Aggressive echo removal (default)
 - `vr_deechonormal` - Balanced echo removal
 - `vr_deechodereverb` - Combined deecho and dereverb
+(https://huggingface.co/kevinwang676/GPT-SoVITS-v4/tree/main/tools/uvr5/uvr5_weights)
 
 ## ⚡ Performance Features
 
