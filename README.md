@@ -1,247 +1,217 @@
+# IndexTTS API Server
 
-<div align="center">
-<img src='assets/index_icon.png' width="250"/>
-</div>
+An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System with Audio Preprocessing Capabilities.
 
+## 🚀 Features
 
-<h2><center>IndexTTS: An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System</h2>
+- **Text-to-Speech (TTS)**: High-quality voice synthesis using IndexTTS models
+- **Audio Preprocessing**: Advanced denoising and dereverberation capabilities
+- **Multiple Model Support**: Switch between different TTS and preprocessing models
+- **RESTful API**: Easy-to-use FastAPI-based web service
+- **Real-time Processing**: Optimized for low-latency audio generation
+- **Voice Cloning**: Generate speech with custom voice characteristics using audio prompts
+- **Automatic Cleanup**: Smart file management with automatic deletion of old files
 
-<p align="center">
-<a href='https://arxiv.org/abs/2502.05512'><img src='https://img.shields.io/badge/ArXiv-2502.05512-red'></a>
+## 🏗️ Architecture
 
-## 👉🏻 IndexTTS 👈🏻
-
-[[HuggingFace Demo]](https://huggingface.co/spaces/IndexTeam/IndexTTS)   [[ModelScope Demo]](https://modelscope.cn/studios/IndexTeam/IndexTTS-Demo) \
-[[Paper]](https://arxiv.org/abs/2502.05512)  [[Demos]](https://index-tts.github.io)  
-
-**IndexTTS** is a GPT-style text-to-speech (TTS) model mainly based on XTTS and Tortoise. It is capable of correcting the pronunciation of Chinese characters using pinyin and controlling pauses at any position through punctuation marks. We enhanced multiple modules of the system, including the improvement of speaker condition feature representation, and the integration of BigVGAN2 to optimize audio quality. Trained on tens of thousands of hours of data, our system achieves state-of-the-art performance, outperforming current popular TTS systems such as XTTS, CosyVoice2, Fish-Speech, and F5-TTS.
-<span style="font-size:16px;">  
-Experience **IndexTTS**: Please contact <u>xuanwu@bilibili.com</u> for more detailed information. </span>
-### Contact
-QQ群（二群）：1048202584 \
-Discord：https://discord.gg/uT32E7KDmy  \
-简历：indexspeech@bilibili.com  \
-欢迎大家来交流讨论！
-## 📣 Updates
-
-- `2025/05/14` 🔥🔥 We release the **IndexTTS-1.5**, Significantly improve the model's stability and its performance in the English language.
-- `2025/03/25` 🔥 We release IndexTTS-1.0 model parameters and inference code.
-- `2025/02/12` 🔥 We submitted our paper on arXiv, and released our demos and test sets.
-
-## 🖥️ Method
-
-The overview of IndexTTS is shown as follows.
-
-<picture>
-  <img src="assets/IndexTTS.png"  width="800"/>
-</picture>
-
-
-The main improvements and contributions are summarized as follows:
- - In Chinese scenarios, we have introduced a character-pinyin hybrid modeling approach. This allows for quick correction of mispronounced characters.
- - **IndexTTS** incorporate a conformer conditioning encoder and a BigVGAN2-based speechcode decoder. This improves training stability, voice timbre similarity, and sound quality.
- - We release all test sets here, including those for polysyllabic words, subjective and objective test sets.
-
-
-
-## Model Download
-| 🤗**HuggingFace**                                          | **ModelScope** |
-|----------------------------------------------------------|----------------------------------------------------------|
-| [IndexTTS](https://huggingface.co/IndexTeam/Index-TTS) | [IndexTTS](https://modelscope.cn/models/IndexTeam/Index-TTS) |
-| [😁IndexTTS-1.5](https://huggingface.co/IndexTeam/IndexTTS-1.5) | [IndexTTS-1.5](https://modelscope.cn/models/IndexTeam/IndexTTS-1.5) |
-
-
-## 📑 Evaluation
-
-**Word Error Rate (WER) Results for IndexTTS and Baseline Models on the** [**seed-test**](https://github.com/BytedanceSpeech/seed-tts-eval)
-
-| **WER**                | **test_zh** | **test_en** | **test_hard** |
-|:----------------------:|:-----------:|:-----------:|:-------------:|
-| **Human**              | 1.26        | 2.14        | -             |
-| **SeedTTS**            | 1.002       | 1.945       | **6.243**     |
-| **CosyVoice 2**        | 1.45        | 2.57        | 6.83          |
-| **F5TTS**              | 1.56        | 1.83        | 8.67          |
-| **FireRedTTS**         | 1.51        | 3.82        | 17.45         |
-| **MaskGCT**            | 2.27        | 2.62        | 10.27         |
-| **Spark-TTS**          | 1.2         | 1.98        | -             |
-| **MegaTTS 3**          | 1.36        | 1.82        | -             |
-| **IndexTTS**           | 0.937       | 1.936       | 6.831         |
-| **IndexTTS-1.5**       | **0.821**   | **1.606**   | 6.565         |
-
-
-**Word Error Rate (WER) Results for IndexTTS and Baseline Models on the other opensource test**
-
-
-|    **Model**    | **aishell1_test** | **commonvoice_20_test_zh** | **commonvoice_20_test_en** | **librispeech_test_clean** |  **avg** |
-|:---------------:|:-----------------:|:--------------------------:|:--------------------------:|:--------------------------:|:--------:|
-|    **Human**    |        2.0        |            9.5             |            10.0            |            2.4             |   5.1    |
-| **CosyVoice 2** |        1.8        |            9.1             |            7.3             |            4.9             |   5.9    |
-|    **F5TTS**    |        3.9        |            11.7            |            5.4             |            7.8             |   8.2    |
-|  **Fishspeech** |        2.4        |            11.4            |            8.8             |            8.0             |   8.3    |
-|  **FireRedTTS** |        2.2        |            11.0            |            16.3            |            5.7             |   7.7    |
-|     **XTTS**    |        3.0        |            11.4            |            7.1             |            3.5             |   6.0    |
-|   **IndexTTS**  |      1.3          |          7.0               |            5.3             |          2.1             | 3.7       |
-|   **IndexTTS-1.5**  |      **1.2**     |          **6.8**          |          **3.9**          |          **1.7**          | **3.1** |
-
-
-**Speaker Similarity (SS) Results for IndexTTS and Baseline Models**
-
-|    **Model**    | **aishell1_test** | **commonvoice_20_test_zh** | **commonvoice_20_test_en** | **librispeech_test_clean** |  **avg**  |
-|:---------------:|:-----------------:|:--------------------------:|:--------------------------:|:--------------------------:|:---------:|
-|    **Human**    |       0.846       |            0.809           |            0.820           |            0.858           |   0.836   |
-| **CosyVoice 2** |     **0.796**     |            0.743           |            0.742           |          **0.837**         | **0.788** |
-|    **F5TTS**    |       0.743       |          **0.747**         |            0.746           |            0.828           |   0.779   |
-|  **Fishspeech** |       0.488       |            0.552           |            0.622           |            0.701           |   0.612   |
-|  **FireRedTTS** |       0.579       |            0.593           |            0.587           |            0.698           |   0.631   |
-|     **XTTS**    |       0.573       |            0.586           |            0.648           |            0.761           |   0.663   |
-|   **IndexTTS**  |       0.744       |            0.742           |          **0.758**         |            0.823           |   0.776   |
-|   **IndexTTS-1.5**  |       0.741       |            0.722           |          0.753         |            0.819           |   0.771   |
-
-
-
-**MOS Scores for Zero-Shot Cloned Voice**
-
-| **Model**       | **Prosody** | **Timbre** | **Quality** |  **AVG**  |
-|-----------------|:-----------:|:----------:|:-----------:|:---------:|
-| **CosyVoice 2** |    3.67     |    4.05    |    3.73     |   3.81    |
-| **F5TTS**       |    3.56     |    3.88    |    3.56     |   3.66    |
-| **Fishspeech**  |    3.40     |    3.63    |    3.69     |   3.57    |
-| **FireRedTTS**  |    3.79     |    3.72    |    3.60     |   3.70    |
-| **XTTS**        |    3.23     |    2.99    |    3.10     |   3.11    |
-| **IndexTTS**    |    **3.79**     |    **4.20**    |    **4.05**     |   **4.01**    |
-
-
-## Usage Instructions
-### Environment Setup
-1. Download this repository:
-```bash
-git clone https://github.com/index-tts/index-tts.git
 ```
-2. Install dependencies:
-
-Create a new conda environment and install dependencies:
- 
-```bash
-conda create -n index-tts python=3.10
-conda activate index-tts
-apt-get install ffmpeg
-# or use conda to install ffmpeg
-conda install -c conda-forge ffmpeg
+├── api/                    # Core API modules
+│   ├── model.py           # TTS model handler
+│   ├── threading_api.py   # Threading and processing logic
+│   ├── uvr5_model.py     # Audio preprocessing model handler
+│   └── indextts/         # IndexTTS core implementation
+├── models/               # Model files storage
+│   ├── IndexTTS/        # TTS model files
+│   ├── IndexTTS-1.5/    # Updated TTS model
+│   └── *.pth           # Preprocessing model weights
+├── audio/              # Audio files (input/output)
+├── logs/               # Application logs
+└── main.py            # FastAPI application entry point
 ```
 
-Install [PyTorch](https://pytorch.org/get-started/locally/), e.g.:
-```bash
-pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu118
-```
+## 📋 Requirements
 
-> [!NOTE]
-> If you are using Windows you may encounter [an error](https://github.com/index-tts/index-tts/issues/61) when installing `pynini`:
-`ERROR: Failed building wheel for pynini`
-> In this case, please install `pynini` via `conda`:
-> ```bash
-> # after conda activate index-tts
-> conda install -c conda-forge pynini==2.1.6
-> pip install WeTextProcessing --no-deps
-> ```
+- Python 3.10+
+- CUDA-compatible GPU (recommended)
+- 8GB+ GPU memory for optimal performance
 
-Install `IndexTTS` as a package:
+## 🛠️ Installation
+
+### 1. Clone the Repository
 ```bash
+git clone <repository-url>
 cd index-tts
-pip install -e .
 ```
 
-3. Download models:
-
-Download by `huggingface-cli`:
-
+### 2. Install Dependencies
 ```bash
-huggingface-cli download IndexTeam/IndexTTS-1.5 \
-  config.yaml bigvgan_discriminator.pth bigvgan_generator.pth bpe.model dvae.pth gpt.pth unigram_12000.vocab \
-  --local-dir checkpoints
+pip install -r requirements.txt
 ```
 
-Recommended for China users. 如果下载速度慢，可以使用镜像：
+### 3. Download Models
+Place the following model files in the `models/` directory:
+- **TTS Models**: IndexTTS/ and IndexTTS-1.5/ folders
+- **Denoising Models**: HP2_all_vocals.pth, HP3_all_vocals.pth, HP5_only_main_vocal.pth
+- **Dereverberation Models**: VR-DeEcho*.pth files
+
+## 🚀 Usage
+
+### Start the Server
 ```bash
-export HF_ENDPOINT="https://hf-mirror.com"
+python main.py
 ```
+The server will start on `http://0.0.0.0:80` by default.
 
-Or by `wget`:
-
+### Docker Deployment
 ```bash
-wget https://huggingface.co/IndexTeam/IndexTTS-1.5/resolve/main/bigvgan_discriminator.pth -P checkpoints
-wget https://huggingface.co/IndexTeam/IndexTTS-1.5/resolve/main/bigvgan_generator.pth -P checkpoints
-wget https://huggingface.co/IndexTeam/IndexTTS-1.5/resolve/main/bpe.model -P checkpoints
-wget https://huggingface.co/IndexTeam/IndexTTS-1.5/resolve/main/dvae.pth -P checkpoints
-wget https://huggingface.co/IndexTeam/IndexTTS-1.5/resolve/main/gpt.pth -P checkpoints
-wget https://huggingface.co/IndexTeam/IndexTTS-1.5/resolve/main/unigram_12000.vocab -P checkpoints
-wget https://huggingface.co/IndexTeam/IndexTTS-1.5/resolve/main/config.yaml -P checkpoints
+docker build -t indextts .
+docker run -p 80:80 indextts
 ```
 
-> [!NOTE]
-> If you prefer to use the `IndexTTS-1.0` model, please replace `IndexTeam/IndexTTS-1.5` with `IndexTeam/IndexTTS` in the above commands.
+## 📖 API Documentation
 
+### Health Check
+```http
+GET /
+```
+Basic health check endpoint.
 
-4. Run test script:
+### Model Management
 
-
-```bash
-# Please put your prompt audio in 'test_data' and rename it to 'input.wav'
-python indextts/infer.py
+#### Get Current TTS Model
+```http
+GET /get_current_tts_model
 ```
 
-5. Use as command line tool:
-
-```bash
-# Make sure pytorch has been installed before running this command
-indextts "大家好，我现在正在bilibili 体验 ai 科技，说实话，来之前我绝对想不到！AI技术已经发展到这样匪夷所思的地步了！" \
-  --voice reference_voice.wav \
-  --model_dir checkpoints \
-  --config checkpoints/config.yaml \
-  --output output.wav
+#### List Available Models
+```http
+GET /list_optional_items
 ```
 
-Use `--help` to see more options.
-```bash
-indextts --help
-```
+#### Change TTS Model
+```http
+POST /change_tts_model
+Content-Type: application/json
 
-#### Web Demo
-```bash
-pip install -e ".[webui]" --no-build-isolation
-python webui.py
-
-# use another model version:
-python webui.py --model_dir IndexTTS-1.5
-```
-
-Open your browser and visit `http://127.0.0.1:7860` to see the demo.
-
-
-#### Sample Code
-```python
-from indextts.infer import IndexTTS
-tts = IndexTTS(model_dir="checkpoints",cfg_path="checkpoints/config.yaml")
-voice="reference_voice.wav"
-text="大家好，我现在正在bilibili 体验 ai 科技，说实话，来之前我绝对想不到！AI技术已经发展到这样匪夷所思的地步了！比如说，现在正在说话的其实是B站为我现场复刻的数字分身，简直就是平行宇宙的另一个我了。如果大家也想体验更多深入的AIGC功能，可以访问 bilibili studio，相信我，你们也会吃惊的。"
-tts.infer(voice, text, output_path)
-```
-
-## Acknowledge
-1. [tortoise-tts](https://github.com/neonbjb/tortoise-tts)
-2. [XTTSv2](https://github.com/coqui-ai/TTS)
-3. [BigVGAN](https://github.com/NVIDIA/BigVGAN)
-4. [wenet](https://github.com/wenet-e2e/wenet/tree/main)
-5. [icefall](https://github.com/k2-fsa/icefall)
-
-## 📚 Citation
-
-🌟 If you find our work helpful, please leave us a star and cite our paper.
-
-```
-@article{deng2025indextts,
-  title={IndexTTS: An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System},
-  author={Wei Deng, Siyi Zhou, Jingchen Shu, Jinchao Wang, Lu Wang},
-  journal={arXiv preprint arXiv:2502.05512},
-  year={2025}
+{
+    "model_name": "indextts"
 }
 ```
+
+#### Change Preprocessing Model
+```http
+POST /change_preprocess_model
+Content-Type: application/json
+
+{
+    "model_name": "hp5"
+}
+```
+
+### Audio Generation
+
+#### Generate Speech
+```http
+POST /generate_audio
+Content-Type: multipart/form-data
+
+Parameters:
+- audio_prompt: Audio file (WAV/MP3) for voice cloning
+- text_data: Text to synthesize
+- quality_first: Boolean (default: true)
+- max_text_tokens_per_sentence: Integer (default: 100)
+- sentences_bucket_max_size: Integer (default: 4)
+```
+
+### Audio Preprocessing
+
+#### Process Audio
+```http
+POST /preprocess_audio
+Content-Type: multipart/form-data
+
+Parameters:
+- audio_file: Input audio file (WAV/MP3)
+- denoise: Boolean (default: true) - Enable vocal separation
+- dereverb: Boolean (default: false) - Enable dereverberation
+```
+
+## 🎯 Available Models
+
+### TTS Models
+- `indextts` - Default high-quality TTS model
+- `indextts-1.5` - Enhanced version with improved quality
+
+### Denoising Models (Vocal Separation)
+- `hp2` - High-performance model for all vocals
+- `hp3` - Balanced performance model
+- `hp5` - Optimized for main vocal extraction (default)
+
+### Dereverberation Models
+- `vr_deechoaggressive` - Aggressive echo removal (default)
+- `vr_deechonormal` - Balanced echo removal
+- `vr_deechodereverb` - Combined deecho and dereverb
+
+## ⚡ Performance Features
+
+- **Threading Support**: Concurrent processing with timeout management
+- **Memory Optimization**: Efficient model loading and unloading
+- **File Management**: Automatic cleanup of temporary files
+- **Quality Control**: Configurable quality vs. speed trade-offs
+- **Real-time Factor (RTF)**: Performance monitoring and reporting
+
+## 🔧 Configuration
+
+### Environment Variables
+- `PORT`: Server port (default: 80)
+
+### Timeout Settings
+- TTS Generation: Configurable via `UPLINIT_TIME`
+- Audio Preprocessing: Configurable via `UVR5_UPROCESS_TIME`
+
+## 📝 Logging
+
+The application provides comprehensive logging:
+- **File Logging**: Rotated logs in `logs/app.log`
+- **Console Logging**: Real-time status updates
+- **Performance Metrics**: RTF and processing time tracking
+
+## 🔄 File Management
+
+- **Automatic Cleanup**: Files older than 24 hours are automatically deleted
+- **Preserved Files**: `test.wav` is always preserved
+- **Timestamped Output**: All generated files include timestamps
+
+## 🐛 Error Handling
+
+The API provides detailed error responses:
+- **Format Validation**: Checks for supported audio formats
+- **Model Status**: Validates model loading state
+- **Timeout Management**: Handles processing timeouts gracefully
+- **Resource Cleanup**: Ensures temporary files are cleaned up
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the Apache-2.0 License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- IndexTTS team for the core TTS technology
+- UVR5 project for audio preprocessing capabilities
+- FastAPI team for the excellent web framework
+
+## 📞 Support
+
+For issues and questions:
+1. Check the logs in `logs/app.log`
+2. Verify model files are properly placed
+3. Ensure sufficient GPU memory is available
+4. Check network connectivity for API endpoints
