@@ -36,7 +36,6 @@ class Model:
     def __init__(self):  
         """Initialize the Model class with default attributes."""  
         self.models_path = ModelPath()  
-        # self.gemma_translator = Gemma4BTranslate()  
         self.device = "cuda" if torch.cuda.is_available() else "cpu"  
         self.model = None  
         self.model_version = None  
@@ -49,11 +48,8 @@ class Model:
             self._release_model()  
             self.model_version = models_name  
             
-            # Choose model weight  
-            if models_name == "indextts":  
-                self.model = IndexTTS(cfg_path=self.models_path.IndexTTS+"config.yaml", model_dir=self.models_path.IndexTTS, is_fp16=True, use_cuda_kernel=False)
-            elif models_name == "indextts-1.5":  
-                self.model = IndexTTS(cfg_path=self.models_path.IndexTTS_15+"config.yaml", model_dir=self.models_path.IndexTTS_15, is_fp16=True, use_cuda_kernel=False)
+            model_path = self.models_path.__getattribute__(models_name.upper())
+            self.model = IndexTTS(cfg_path=model_path+"config.yaml", model_dir=model_path, is_fp16=True, use_cuda_kernel=False)
             end = time.time()  
             logger.info(f" | Model '{models_name}' loaded in {end - start:.2f} seconds. | ")  
         except Exception as e:  
@@ -78,7 +74,7 @@ class Model:
             logger.warning(f" | model has not loaded or prompt audio '{audio_prompt}' not found | ")
 
 
-    def infer(self, audio_prompt, text, output_path):
+    def infer(self, audio_prompt, text, output_path=None):
         """
         Run inference on the model with the given inputs.
 

@@ -1,3 +1,4 @@
+import os
 import time
 import logging  
 import threading  
@@ -33,7 +34,40 @@ def text_to_speech(model, audio_buffer, text_data, output_path, quality_first, r
     except Exception as e:  
         logger.error(f" | Error occurred during text-to-speech: {e} | ")
     stop_event.set()  # Signal to stop the waiting thread  
-  
+    
+def preprocess(uvr5_model, audio, result_queue, stop_event, denoise, dereverb):
+    """
+    Process audio using UVR5 model for denoising or dereverberation.
+    
+    :param uvr5_model: The UVR5 model instance used for processing.
+    :param audio: str
+        The path to the input audio file.
+    :param result_queue: Queue
+        The queue to store the results.
+    :param stop_event: threading.Event
+        The event used to signal stopping.
+    :param denoise: bool
+        Whether to apply denoising (vocal separation).
+    :param dereverb: bool
+        Whether to apply dereverberation.
+    """
+    try:
+        # Determine output directory from input file path
+        output_dir = os.path.dirname(audio)
+        processed_audio_path = None
+        rtf = None
+        processing_time = None
+        
+        if denoise:
+            processed_audio_path, rtf, processing_time = uvr5_model.process(audio, output_path=output_dir, model_type="denoise")
+        elif dereverb:
+            processed_audio_path, rtf, processing_time = uvr5_model.process(audio, output_path=output_dir, model_type="dereverb")
+        
+        result_queue.put((processed_audio_path, rtf, processing_time))  
+    except Exception as e:  
+        logger.error(f" | Error occurred during audio preprocessing: {e} | ")
+        result_queue.put((None, None, None))
+    stop_event.set()  # Signal to stop the waiting thread  
   
 def _get_thread_id(thread):  
     """  

@@ -201,3 +201,158 @@
 2025-09-03 05:51:27,591 -  | Prompt audio 'audio/test.wav' preloaded | 
 2025-09-03 05:51:27,591 -  | Preheat model has been completed in 0.02 seconds. | 
 2025-09-03 05:51:27,591 -  | ##################################################### | 
+2025-09-05 05:41:12,361 -  | UVR5 Model initialized - Device: cuda | 
+2025-09-05 05:41:12,391 -  | ##################################################### | 
+2025-09-05 05:41:12,391 -  | Start to loading default model. | 
+2025-09-05 05:41:20,776 -  | Model 'indextts' loaded in 8.39 seconds. | 
+2025-09-05 05:41:20,777 -  | Default model indextts has been loaded successfully. | 
+2025-09-05 05:41:20,777 -  | Start to preheat model. | 
+2025-09-05 05:41:20,797 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-05 05:41:20,797 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-05 05:41:20,797 -  | ##################################################### | 
+2025-09-05 05:41:20,797 -  | Start to loading denoise model. | 
+2025-09-05 05:41:21,075 -  | Model 'hp5' loaded in 0.28 seconds. | 
+2025-09-05 05:41:21,075 -  | Default denoise model hp5 has been loaded successfully. | 
+2025-09-05 05:41:21,075 -  | ##################################################### | 
+2025-09-05 05:41:21,075 -  | Start to loading dereverb model. | 
+2025-09-05 05:41:21,388 -  | Model 'vr_deechoaggresive' loaded in 0.31 seconds. | 
+2025-09-05 05:41:21,389 -  | Default dereverb model vr_deechoaggresive has been loaded successfully. | 
+2025-09-05 05:41:21,389 -  | ##################################################### | 
+2025-09-05 05:41:21,615 -  | Scheduled task has been stopped. | 
+2025-09-05 05:42:03,416 -  | UVR5 Model initialized - Device: cuda | 
+2025-09-05 05:42:03,447 -  | ##################################################### | 
+2025-09-05 05:42:03,447 -  | Start to loading default model. | 
+2025-09-05 05:42:11,214 -  | Model 'indextts' loaded in 7.77 seconds. | 
+2025-09-05 05:42:11,215 -  | Default model indextts has been loaded successfully. | 
+2025-09-05 05:42:11,215 -  | Start to preheat model. | 
+2025-09-05 05:42:11,234 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-05 05:42:11,235 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-05 05:42:11,235 -  | ##################################################### | 
+2025-09-05 05:42:11,235 -  | Start to loading denoise model. | 
+2025-09-05 05:42:11,487 -  | Model 'hp5' loaded in 0.25 seconds. | 
+2025-09-05 05:42:11,488 -  | Default denoise model hp5 has been loaded successfully. | 
+2025-09-05 05:42:11,488 -  | ##################################################### | 
+2025-09-05 05:42:11,488 -  | Start to loading dereverb model. | 
+2025-09-05 05:42:11,798 -  | Model 'vr_deechoaggresive' loaded in 0.31 seconds. | 
+2025-09-05 05:42:11,798 -  | Default dereverb model vr_deechoaggresive has been loaded successfully. | 
+2025-09-05 05:42:11,798 -  | ##################################################### | 
+2025-09-05 05:43:02,940 -  | Audio path: audio/vocal_20250905_054300_511_10.wav | RTF: 0.36424523296446576 | Processing time: 2.43s | 
+2025-09-05 05:44:12,991 -  | Audio path: audio/vocal_20250905_054412_347_10.wav | RTF: 0.09651786556430891 | Processing time: 0.64s | 
+2025-09-05 05:45:29,679 -  | Audio path: audio/20250905_054525_562_output.wav | RTF: 0.9181082915152468 | Generate time: 4.1160242557525635 | Total time: 4.116884231567383 | 
+2025-09-05 05:45:52,142 -  | Audio path: audio/20250905_054548_653_output.wav | RTF: 0.5750893379181947 | Generate time: 3.4877312183380127 | Total time: 3.488717555999756 | 
+2025-09-05 05:46:20,338 -  | Audio path: audio/20250905_054617_019_output.wav | RTF: 0.579632453940603 | Generate time: 3.317293405532837 | Total time: 3.3187453746795654 | 
+2025-09-05 05:50:31,538 -  | Scheduled task has been stopped. | 
+2025-09-05 05:50:38,637 -  | UVR5 Model initialized - Device: cuda | 
+2025-09-05 05:50:38,667 -  | ##################################################### | 
+2025-09-05 05:50:38,667 -  | Start to loading default model. | 
+2025-09-05 05:50:46,549 -  | Model 'indextts' loaded in 7.88 seconds. | 
+2025-09-05 05:50:46,549 -  | Default model indextts has been loaded successfully. | 
+2025-09-05 05:50:46,549 -  | Start to preheat model. | 
+2025-09-05 05:50:46,569 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-05 05:50:46,569 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-05 05:50:46,569 -  | ##################################################### | 
+2025-09-05 05:50:46,570 -  | Start to loading denoise model. | 
+2025-09-05 05:50:46,831 -  | Model 'hp5' loaded in 0.26 seconds. | 
+2025-09-05 05:50:46,831 -  | Default denoise model hp5 has been loaded successfully. | 
+2025-09-05 05:50:46,831 -  | ##################################################### | 
+2025-09-05 05:50:46,831 -  | Start to loading dereverb model. | 
+2025-09-05 05:50:47,149 -  | Model 'vr_deechoaggresive' loaded in 0.32 seconds. | 
+2025-09-05 05:50:47,150 -  | Default dereverb model vr_deechoaggresive has been loaded successfully. | 
+2025-09-05 05:50:47,150 -  | ##################################################### | 
+2025-09-05 05:50:49,261 -  | Previous model resources have been released. | 
+2025-09-05 05:51:23,639 -  | Model 'indextts_15' loaded in 34.58 seconds. | 
+2025-09-05 05:51:23,640 -  | TTS model 'indextts_15' has been changed successfully. | 
+2025-09-05 05:53:49,455 -  | Audio Generation | Audio path: audio/20250905_055319_587_output.wav | RTF: 0.6216884823958632 | Generate time: 29.864144563674927 | Total time: 29.86792826652527 | 
+2025-09-05 06:00:04,257 -  | Scheduled task has been stopped. | 
+2025-09-05 06:00:12,703 -  | UVR5 Model initialized - Device: cuda | 
+2025-09-05 06:00:12,734 -  | ##################################################### | 
+2025-09-05 06:00:12,734 -  | Start to loading default model. | 
+2025-09-05 06:00:20,576 -  | Model 'indextts' loaded in 7.84 seconds. | 
+2025-09-05 06:00:20,577 -  | Default model indextts has been loaded successfully. | 
+2025-09-05 06:00:20,577 -  | Start to preheat model. | 
+2025-09-05 06:00:20,597 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-05 06:00:20,597 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-05 06:00:20,597 -  | ##################################################### | 
+2025-09-05 06:00:20,597 -  | Start to loading denoise model. | 
+2025-09-05 06:00:20,854 -  | Model 'hp5' loaded in 0.26 seconds. | 
+2025-09-05 06:00:20,855 -  | Default denoise model hp5 has been loaded successfully. | 
+2025-09-05 06:00:20,855 -  | ##################################################### | 
+2025-09-05 06:00:20,855 -  | Start to loading dereverb model. | 
+2025-09-05 06:00:21,168 -  | Model 'vr_deechoaggresive' loaded in 0.31 seconds. | 
+2025-09-05 06:00:21,168 -  | Default dereverb model vr_deechoaggresive has been loaded successfully. | 
+2025-09-05 06:00:21,168 -  | ##################################################### | 
+2025-09-05 06:04:17,007 -  | Scheduled task has been stopped. | 
+2025-09-05 06:04:33,550 -  | UVR5 Model initialized - Device: cuda | 
+2025-09-05 06:14:16,277 -  | UVR5 Model initialized - Device: cuda | 
+2025-09-05 06:14:16,308 -  | ##################################################### | 
+2025-09-05 06:14:16,309 -  | Start to loading default model. | 
+2025-09-05 06:14:24,279 -  | Model 'indextts' loaded in 7.97 seconds. | 
+2025-09-05 06:14:24,279 -  | Default model indextts has been loaded successfully. | 
+2025-09-05 06:14:24,279 -  | Start to preheat model. | 
+2025-09-05 06:14:24,338 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-05 06:14:24,339 -  | Preheat model has been completed in 0.06 seconds. | 
+2025-09-05 06:14:24,339 -  | ##################################################### | 
+2025-09-05 06:14:24,340 -  | Start to loading denoise model. | 
+2025-09-05 06:14:24,601 -  | Model 'hp5' loaded in 0.26 seconds. | 
+2025-09-05 06:14:24,601 -  | Default denoise model hp5 has been loaded successfully. | 
+2025-09-05 06:14:24,602 -  | ##################################################### | 
+2025-09-05 06:14:24,602 -  | Start to loading dereverb model. | 
+2025-09-05 06:14:24,912 -  | Model 'vr_deechoaggresive' loaded in 0.31 seconds. | 
+2025-09-05 06:14:24,913 -  | Default dereverb model vr_deechoaggresive has been loaded successfully. | 
+2025-09-05 06:14:24,913 -  | ##################################################### | 
+2025-09-05 06:16:03,338 -  | ################# Start to generate audio ############################# | 
+2025-09-05 06:16:06,796 -  | Audio Generation | Audio path: audio/20250905_061603_337_output.wav | RTF: 0.7862080055311151 | Generate time: 3.4581849575042725 | Total time: 3.459811210632324 | 
+2025-09-05 06:32:28,403 -  | Scheduled task has been stopped. | 
+2025-09-05 06:39:57,148 -  | UVR5 Model initialized - Device: cuda | 
+2025-09-05 06:39:57,180 -  | ##################################################### | 
+2025-09-05 06:39:57,180 -  | Start to loading default model. | 
+2025-09-05 06:40:05,143 -  | Model 'indextts' loaded in 7.96 seconds. | 
+2025-09-05 06:40:05,143 -  | Default model indextts has been loaded successfully. | 
+2025-09-05 06:40:05,143 -  | Start to preheat model. | 
+2025-09-05 06:40:05,163 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-05 06:40:05,163 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-05 06:40:05,163 -  | ##################################################### | 
+2025-09-05 06:40:05,163 -  | Start to loading denoise model. | 
+2025-09-05 06:40:05,416 -  | Model 'hp5' loaded in 0.25 seconds. | 
+2025-09-05 06:40:05,416 -  | Default denoise model hp5 has been loaded successfully. | 
+2025-09-05 06:40:05,416 -  | ##################################################### | 
+2025-09-05 06:40:05,416 -  | Start to loading dereverb model. | 
+2025-09-05 06:40:05,742 -  | Model 'vr_deechoaggresive' loaded in 0.33 seconds. | 
+2025-09-05 06:40:05,742 -  | Default dereverb model vr_deechoaggresive has been loaded successfully. | 
+2025-09-05 06:40:05,742 -  | ##################################################### | 
+2025-09-05 06:41:40,316 -  | Scheduled task has been stopped. | 
+2025-09-05 06:41:46,006 -  | UVR5 Model initialized - Device: cuda | 
+2025-09-05 06:41:46,037 -  | ##################################################### | 
+2025-09-05 06:41:46,037 -  | Start to loading default model. | 
+2025-09-05 06:41:53,917 -  | Model 'indextts' loaded in 7.88 seconds. | 
+2025-09-05 06:41:53,917 -  | Default model indextts has been loaded successfully. | 
+2025-09-05 06:41:53,917 -  | Start to preheat model. | 
+2025-09-05 06:41:53,937 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-05 06:41:53,937 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-05 06:41:53,937 -  | ##################################################### | 
+2025-09-05 06:41:53,937 -  | Start to loading denoise model. | 
+2025-09-05 06:41:54,191 -  | Model 'hp5' loaded in 0.25 seconds. | 
+2025-09-05 06:41:54,191 -  | Default denoise model hp5 has been loaded successfully. | 
+2025-09-05 06:41:54,191 -  | ##################################################### | 
+2025-09-05 06:41:54,191 -  | Start to loading dereverb model. | 
+2025-09-05 06:41:54,502 -  | Model 'vr_deechoaggresive' loaded in 0.31 seconds. | 
+2025-09-05 06:41:54,503 -  | Default dereverb model vr_deechoaggresive has been loaded successfully. | 
+2025-09-05 06:41:54,503 -  | ##################################################### | 
+2025-09-05 07:17:59,199 -  | Scheduled task has been stopped. | 
+2025-09-05 07:18:03,733 -  | UVR5 Model initialized - Device: cuda | 
+2025-09-05 07:18:03,764 -  | ##################################################### | 
+2025-09-05 07:18:03,764 -  | Start to loading default model. | 
+2025-09-05 07:18:11,622 -  | Model 'indextts' loaded in 7.86 seconds. | 
+2025-09-05 07:18:11,622 -  | Default model indextts has been loaded successfully. | 
+2025-09-05 07:18:11,622 -  | Start to preheat model. | 
+2025-09-05 07:18:11,642 -  | Prompt audio 'audio/test.wav' preloaded | 
+2025-09-05 07:18:11,643 -  | Preheat model has been completed in 0.02 seconds. | 
+2025-09-05 07:18:11,643 -  | ##################################################### | 
+2025-09-05 07:18:11,643 -  | Start to loading denoise model. | 
+2025-09-05 07:18:11,907 -  | Model 'hp5' loaded in 0.26 seconds. | 
+2025-09-05 07:18:11,907 -  | Default denoise model hp5 has been loaded successfully. | 
+2025-09-05 07:18:11,907 -  | ##################################################### | 
+2025-09-05 07:18:11,907 -  | Start to loading dereverb model. | 
+2025-09-05 07:18:12,223 -  | Model 'vr_deechoaggresive' loaded in 0.32 seconds. | 
+2025-09-05 07:18:12,224 -  | Default dereverb model vr_deechoaggresive has been loaded successfully. | 
+2025-09-05 07:18:12,224 -  | ##################################################### | 
