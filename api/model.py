@@ -4,6 +4,7 @@ import time
 import torch
 import logging  
 
+from zhconv import convert
 from api.indextts.infer import IndexTTS
 from lib.constant import ModelPath
   
@@ -86,6 +87,7 @@ class Model:
         :return: The synthesized audio and RTF.
         """
         if self.model is not None:
+            text = convert(text, 'zh-cn')
             return self.model.infer(audio_prompt=audio_prompt, text=text, output_path=output_path)
         else:
             logger.warning(" | Model is not loaded | ")
@@ -103,6 +105,7 @@ class Model:
         :return: The synthesized audio and RTF.
         """
         if self.model is not None:
+            text = convert(text, 'zh-cn')
             return self.model.infer_fast(audio_prompt=audio_prompt, text=text, output_path=output_path,
                                           max_text_tokens_per_sentence=max_text_tokens_per_sentence,
                                           sentences_bucket_max_size=sentences_bucket_max_size)

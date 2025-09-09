@@ -4,6 +4,7 @@ import time
 import pytz
 import logging
 import logging.handlers
+import torch
 import datetime
 import threading
 from queue import Queue
@@ -59,6 +60,7 @@ local_now = utc_now.astimezone(tz)
 app = FastAPI()  
 model = Model()  # TTS model handler
 uvr5_model = Uvr5_Model()  # Audio preprocessing model handler
+test_audio = "audio/test.wav"  
 
 ##############################################################################  
 # API ENDPOINTS
@@ -118,10 +120,25 @@ async def load_default_model_preheat():
     uvr5_model.load_model("vr_deechoaggresive")
     logger.info(f" | Default dereverb model {uvr5_model.dereverb_model_version} has been loaded successfully. | ")  
     logger.info(f" | ##################################################### | ")  
+    logger.info(f" | Start to preheat denoise model. | ")  
+    start = time.time()  
+    uvr5_model.process(test_audio, model_type="denoise")
+    end = time.time()  
+    logger.info(f" | Preheat denoise model has been completed in {end - start:.2f} seconds. | ")  
+    logger.info(f" | ##################################################### | ")  
+    logger.info(f" | Start to preheat dereverb model. | ")  
+    start = time.time()  
+    uvr5_model.process(test_audio, model_type="dereverb")
+    end = time.time()  
+    logger.info(f" | Preheat dereverb model has been completed in {end - start:.2f} seconds. | ")  
+    logger.info(f" | ##################################################### | ")  
+    # Clear GPU cache
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
     # Clean up old audio files on startup
     delete_old_audio_files()  
     
-@app.get("/get_current_tts_model")  
+@app.get("/get_current_models")  
 async def get_current_tts_model():
     """
     Get the currently loaded TTS model information.
@@ -134,10 +151,14 @@ async def get_current_tts_model():
     BaseResponse
         Response containing the current TTS model name and version.
     """
-    logger.info(f" | ################# inference model ############################# | ")  
-    logger.info(f" | current TTS model is {model.model_version} ")  
+    logger.info(f" | ################# TTS model ############################# | ")  
+    logger.info(f" | current TTS model is '{model.model_version}' ")  
+    logger.info(f" | ################# DeNoise model ############################# | ")
+    logger.info(f" | current DeNoise model is '{uvr5_model.denoise_model_version}' | ")
+    logger.info(f" | ################# DeReverb model ############################# | ")
+    logger.info(f" | current DeReverb model is '{uvr5_model.dereverb_model_version}' | ")
     logger.info(f" | ############################################################### | ")  
-    return BaseResponse(message=f" | current TTS model is {model.model_version} | ", data=model.model_version)  
+    return BaseResponse(message=f" | current TTS model is '{model.model_version}' | current DeNoise model is '{uvr5_model.denoise_model_version}' | current DeReverb model is '{uvr5_model.dereverb_model_version}' | ", data=[model.model_version, uvr5_model.denoise_model_version, uvr5_model.dereverb_model_version])  
 
 @app.get("/list_optional_items")  
 async def list_optional_items():
@@ -159,8 +180,8 @@ async def list_optional_items():
     logger.info(f" | ################# DeReverb model ############################# | ")  
     logger.info(f" | You can choose {DEREVERB_MODEL_NAMES} | ")  
     logger.info(f" | ############################################################### | ")  
-    return BaseResponse(message=f" | TTS model: You can choose {MODEL_NAMES} | ", data=MODEL_NAMES)  
-  
+    return BaseResponse(message=f" | TTS model: You can choose {MODEL_NAMES} | DeNoise model:  You can choose {DENOISE_MODEL_NAMES} | DeReverb model: You can choose {DEREVERB_MODEL_NAMES} | ", data=[MODEL_NAMES, DENOISE_MODEL_NAMES, DEREVERB_MODEL_NAMES])  
+
 @app.post("/change_tts_model", description="**[Notice]** This endpoint is for changing the TTS model. You can choose from the available models listed in /list_optional_items.")  
 async def change_tts_model(model_name: TTSModel = TTSModel.indextts):  
     """  
@@ -193,6 +214,7 @@ async def change_tts_model(model_name: TTSModel = TTSModel.indextts):
 @app.post("/change_preprocess_model", description="**[Notice]** This endpoint is for changing the audio preprocessing model. You can choose from denoise models (hp2, hp3, hp5) or dereverb models (vr_deechoaggresive, vr_deechonormal, vr_deechodereverb).")
 async def change_preprocess_model(
     model_name: PreprocessModel = PreprocessModel.hp5,
+    agg: int = Form(10, ge=1, le=20, description="Separation strength (1-20). Lower values = less artifacts but may retain background. Higher values = more aggressive separation but may add artifacts.")
 ):  
     """  
     Change the active audio preprocessing model (denoise or dereverb).  
@@ -214,14 +236,25 @@ async def change_preprocess_model(
     """  
   
     # Check if the requested model is supported
+    uvr5_model.agg = agg  
     if model_name in DEREVERB_MODEL_NAMES:  
         # Change the preprocessing model
         uvr5_model.load_model(model_name)
         logger.info(f" | Dereverb model '{model_name}' has been changed successfully. | ") 
+        logger.info(f" | Start to preheat dereverb model. | ")  
+        start = time.time()  
+        uvr5_model.process(test_audio, model_type="dereverb")
+        end = time.time()  
+        logger.info(f" | Preheat dereverb model has been completed in {end - start:.2f} seconds. | ")  
         return BaseResponse(message=f" | Dereverb model '{model_name}' has been changed successfully. | ", data=None)  
     elif model_name in DENOISE_MODEL_NAMES:  
         uvr5_model.load_model(model_name)
         logger.info(f" | Denoise model '{model_name}' has been changed successfully. | ") 
+        logger.info(f" | Start to preheat denoise model. | ")  
+        start = time.time()  
+        uvr5_model.process(test_audio, model_type="denoise")
+        end = time.time()  
+        logger.info(f" | Preheat Denoise model has been completed in {end - start:.2f} seconds. | ")  
         return BaseResponse(message=f" | Denoise model '{model_name}' has been changed successfully. | ", data=None)
     else:   
         logger.error(f" | Preprocess model '{model_name}' is not supported. | ")  
@@ -310,7 +343,7 @@ def generate_audio(
   
         # Create timing thread and inference thread  
         time_thread = threading.Thread(target=waiting_times, args=(stop_event, model, UPLINIT_TIME))  
-        inference_thread = threading.Thread(target=text_to_speech, args=(model, processed_audio_buffer, text_data, output_path, quality_first, result_queue, stop_event, max_text_tokens_per_sentence, sentences_bucket_max_size))  
+        inference_thread = threading.Thread(target=text_to_speech, args=(model, audio_buffer, text_data, output_path, quality_first, result_queue, stop_event, max_text_tokens_per_sentence, sentences_bucket_max_size))  
   
         # Start the threads  
         time_thread.start()  
@@ -352,9 +385,10 @@ async def preprocess_audio(
     -----------
     audio_file : UploadFile
         The input audio file (WAV or MP3 format)
-    preprocess_type : PreprocessType
-        Processing type: PreprocessType.denoise for vocal separation or PreprocessType.dereverb for dereverberation
-        Default is PreprocessType.denoise
+    denoise : bool
+        Whether to apply denoising (vocal separation)
+    dereverb : bool  
+        Whether to apply dereverberation
         
     Returns:
     --------
@@ -363,7 +397,12 @@ async def preprocess_audio(
         - On failure: Returns error response
     """
     if audio_file.content_type not in ["audio/wav", "audio/mpeg", "audio/mp3"]:
+        logger.error(" | Unsupported audio format. Please upload a WAV or MP3 file. | ")
         return BaseResponse(status="FAILED", message=" | Unsupported audio format. Please upload a WAV or MP3 file. | ", data=None)
+    
+    if not denoise and not dereverb:
+        logger.error(" | Please select at least one processing type: denoise or dereverb. | ")
+        return BaseResponse(status="FAILED", message=" | Please select at least one processing type: denoise or dereverb. | ", data=None)
     
     # Save uploaded file
     times = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")[:-3]
@@ -371,6 +410,7 @@ async def preprocess_audio(
     
     with open(audio_buffer, "wb") as f:
         f.write(await audio_file.read())
+
         
     # Process audio file
     logger.info(f" | ################# Start to process audio ############################# | ")

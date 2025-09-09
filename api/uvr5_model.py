@@ -4,8 +4,11 @@ import sys
 import time  
 import torch
 import logging  
+import logging.handlers
 import librosa
 import traceback
+import numpy as np
+import soundfile as sf
 
 # Import constants for model paths and names
 from lib.constant import UVR5_ModelPath, DENOISE_MODEL_NAMES, DEREVERB_MODEL_NAMES
@@ -41,6 +44,22 @@ if not logger.handlers:
 logger.setLevel(logging.INFO)  
 logger.propagate = False  
 
+def _clean_audio_nan(audio_data):
+    """
+    Clean NaN and infinity values from audio data.
+    
+    Args:
+        audio_data (np.ndarray): Input audio data
+        
+    Returns:
+        np.ndarray: Cleaned audio data with NaN/inf values replaced by zeros
+    """
+    if not np.isfinite(audio_data).all():
+        logger.warning(" | Audio contains NaN or infinity values, cleaning... | ")
+        audio_data = np.nan_to_num(audio_data, nan=0.0, posinf=0.0, neginf=0.0)
+    return audio_data
+
+
 class Uvr5_Model:
     """
     UVR5 Audio Separation Model Manager
@@ -75,6 +94,11 @@ class Uvr5_Model:
         self.is_half = False  # Use half precision to save memory
         self.agg = 10  # Default separation strength (0-100)
         
+        # Audio quality settings 
+        self.postprocess = False  
+        self.high_end_process = "mirroring"
+        self.output_format = "float32" 
+        
         logger.info(f" | UVR5 Model initialized - Device: {self.device} | ")
         
     def load_model(self, models_name):  
@@ -98,23 +122,34 @@ class Uvr5_Model:
             if models_name in DENOISE_MODEL_NAMES:
                 self._release_model(model_type="denoise")
                 self.denoise_model_version = models_name
-                # Initialize denoise model with VRSeparator
+                
+                # Initialize denoise model with VRSeparator using enhanced settings
                 self.denoise_model = VRSeparator(
                     model_path=self.models_path.__getattribute__(models_name.upper()),
                     device=self.device,
                     is_half=self.is_half,
-                    agg=self.agg
+                    agg=self.agg,
+                    postprocess=self.postprocess,
+                    high_end_process=self.high_end_process,
+                    output_format=self.output_format
                 )
+                logger.info(f" | Denoise model '{models_name}' loaded with agg={self.agg} | ")
+                
             elif models_name in DEREVERB_MODEL_NAMES:
                 self._release_model(model_type="dereverb")
                 self.dereverb_model_version = models_name
-                # Initialize dereverb model with VRSeparator
+                
+                # Initialize dereverb model with VRSeparator using enhanced settings
                 self.dereverb_model = VRSeparator(
                     model_path=self.models_path.__getattribute__(models_name.upper()),
                     device=self.device,
                     is_half=self.is_half,
-                    agg=self.agg
+                    agg=self.agg,
+                    postprocess=self.postprocess,
+                    high_end_process=self.high_end_process,
+                    output_format=self.output_format
                 )
+                logger.info(f" | Dereverb model '{models_name}' loaded with agg={self.agg} | ")
             else:
                 logger.error(f' | load_model() unknown model name: {models_name} | ')
                 return
@@ -156,6 +191,73 @@ class Uvr5_Model:
             torch.cuda.empty_cache()  # Clear GPU memory cache
             logger.info(" | Previous dereverb model resources have been released. | ")
 
+    def reset_model_state(self, model_type="denoise"):
+        """
+        Reset the internal state of the specified model to prevent processing artifacts.
+        
+        This method clears any accumulated state in the model that might cause
+        issues during repeated processing of audio files.
+        
+        Args:
+            model_type (str): Type of model to reset ("denoise" or "dereverb")
+        
+        Returns:
+            None: Logs the reset status
+        """
+        try:
+            if model_type == "denoise" and self.denoise_model is not None:
+                # Reset model to evaluation mode
+                self.denoise_model.model.eval()
+                logger.debug(" | Denoise model state reset | ")
+                
+            elif model_type == "dereverb" and self.dereverb_model is not None:
+                # Reset model to evaluation mode  
+                self.dereverb_model.model.eval()
+                logger.debug(" | Dereverb model state reset | ")
+                
+            # Clear GPU cache
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+                
+        except Exception as e:
+            logger.warning(f" | Failed to reset model state: {e} | ")
+
+    def set_audio_quality_mode(self, mode="high_quality"):
+        """
+        Set audio quality mode
+        
+        Args:
+            mode (str): Quality mode
+                - "high_quality": High quality mode, enable all post-processing
+                - "fast": Fast mode, disable some post-processing
+                - "balance": Balance mode, moderate processing
+        """
+        if mode == "high_quality":
+            self.postprocess = True
+            self.high_end_process = "mirroring"
+            self.output_format = "int16"
+            logger.info(" | Audio quality mode set to: HIGH QUALITY | ")
+        elif mode == "fast":
+            self.postprocess = False
+            self.high_end_process = "none"
+            self.output_format = "float32"
+            logger.info(" | Audio quality mode set to: FAST | ")
+        elif mode == "balance":
+            self.postprocess = True
+            self.high_end_process = "mirroring"
+            self.output_format = "float32"
+            logger.info(" | Audio quality mode set to: BALANCE | ")
+        else:
+            logger.warning(f" | Unknown quality mode: {mode} | ")
+            
+        # If models are already loaded, need to reinitialize to apply new settings
+        if self.denoise_model_version:
+            logger.info(" | Reloading denoise model with new quality settings | ")
+            self.load_model(self.denoise_model_version)
+        if self.dereverb_model_version:
+            logger.info(" | Reloading dereverb model with new quality settings | ")
+            self.load_model(self.dereverb_model_version)
+
 
     def process(self, audio_path, output_path=None, model_type="denoise"):
         """
@@ -193,23 +295,40 @@ class Uvr5_Model:
                     logger.error(" | Denoise model not loaded | ")
                     return None, None, None
                 separator = self.denoise_model
+                # Reset model state before processing
+                self.reset_model_state("denoise")
             elif model_type == "dereverb":
                 if self.dereverb_model is None:
                     logger.error(" | Dereverb model not loaded | ")
                     return None, None, None
                 separator = self.dereverb_model
+                # Reset model state before processing
+                self.reset_model_state("dereverb")
             else:
                 logger.error(f" | Unknown model type: {model_type} | ")
                 return None, None, None
             
+            # Clear GPU cache before processing to prevent memory issues
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            
+            # Clean up any existing temporary files to prevent conflicts
+            temp_pattern = os.path.join(output_path, "*.temp_cleaned_*")
+            import glob
+            for temp_file in glob.glob(temp_pattern):
+                try:
+                    os.remove(temp_file)
+                    logger.debug(f" | Removed temporary file: {temp_file} | ")
+                except:
+                    pass
+            
             # Get audio duration for RTF calculation
             try:
-                audio_duration = librosa.get_duration(filename=audio_path)
-            except Exception as e:
-                logger.warning(f" | Could not get audio duration: {e} | ")
+                audio_duration = librosa.get_duration(path=audio_path)
+            except:
                 audio_duration = None
             
-            # Perform audio separation
+            # Perform audio separation using cleaned audio
             vocal_path, instrument_path = separator.separate_audio(
                 input_path=audio_path,
                 output_dir=output_path,
@@ -226,6 +345,10 @@ class Uvr5_Model:
             else:
                 rtf = None
             
+            # Clear GPU cache after processing
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+                
             return vocal_path, rtf, processing_time
             
         except Exception as e:

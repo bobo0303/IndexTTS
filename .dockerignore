@@ -1,5 +1,4 @@
-audio/output_*
-audio/202*
+audio/*
 checkpoints
 csv
 test.py
@@ -9,3 +8,4 @@ panding_audio.py
 *.tmp  
 *.log  
 models
+logs/*

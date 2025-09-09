@@ -54,16 +54,13 @@ def preprocess(uvr5_model, audio, result_queue, stop_event, denoise, dereverb):
     try:
         # Determine output directory from input file path
         output_dir = os.path.dirname(audio)
-        processed_audio_path = None
-        rtf = None
-        processing_time = None
         
         if denoise:
-            processed_audio_path, rtf, processing_time = uvr5_model.process(audio, output_path=output_dir, model_type="denoise")
-        elif dereverb:
-            processed_audio_path, rtf, processing_time = uvr5_model.process(audio, output_path=output_dir, model_type="dereverb")
+            audio, rtf, processing_time = uvr5_model.process(audio, output_path=output_dir, model_type="denoise")
+        if dereverb:
+            audio, rtf, processing_time = uvr5_model.process(audio, output_path=output_dir, model_type="dereverb")
         
-        result_queue.put((processed_audio_path, rtf, processing_time))  
+        result_queue.put((audio, rtf, processing_time))  
     except Exception as e:  
         logger.error(f" | Error occurred during audio preprocessing: {e} | ")
         result_queue.put((None, None, None))
